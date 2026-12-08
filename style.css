@@ -1,0 +1,86 @@
+/* ===== Рангҳо (барои ҳолати равшан ва торик) ===== */
+:root {
+  --bg: #F4F2FF; --ink: #1B1740; --muted: #5F5A80;
+  --accent: #5B3FFF; --blob1: #8C7BFF; --blob2: #3FD6C6;
+  --card: rgba(255,255,255,.65); --line: rgba(27,23,64,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F0D24; --ink: #EDEBFF; --muted: #A49FCC;
+    --accent: #9C8CFF; --blob1: #4B32D9; --blob2: #138F86;
+    --card: rgba(30,26,70,.55); --line: rgba(237,235,255,.12);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Manrope", system-ui, sans-serif; line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ===== Доғҳои рангаи ҳаракаткунанда дар пасзамина ===== */
+.blob {
+  position: fixed; z-index: -1; border-radius: 50%;
+  filter: blur(70px); opacity: .55;
+  animation: float 18s ease-in-out infinite alternate;
+}
+.b1 { width: 420px; height: 420px; background: var(--blob1); top: -120px; left: -100px; }
+.b2 { width: 360px; height: 360px; background: var(--blob2); bottom: -120px; right: -80px; animation-delay: -9s; }
+@keyframes float {
+  to { transform: translate(120px, 80px) scale(1.15); }
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== Қисми аввал (hero) ===== */
+.hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; }
+h1 {
+  font-family: "Unbounded", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(2.6rem, 10vw, 5.5rem); line-height: 1; margin: 0 0 20px;
+}
+/* Ҳар ҳарфи ном як-як пайдо мешавад (JavaScript онҳоро ҷудо мекунад) */
+h1 span {
+  display: inline-block; opacity: 0; transform: translateY(40px) rotate(8deg);
+  animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+.intro { font-size: 1.25rem; color: var(--muted); max-width: 30ch; margin: 0 0 32px;
+  opacity: 0; animation: rise .8s 1s forwards; }
+.btn {
+  align-self: flex-start; padding: 14px 26px; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+  opacity: 0; animation: rise .8s 1.2s forwards;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -8px var(--accent); }
+
+/* ===== Қисмҳо ===== */
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+h2 { font-family: "Unbounded", system-ui, sans-serif; font-weight: 500; font-size: 1.6rem; margin: 0 0 24px; }
+
+/* Нишонаҳои малака */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.tags li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+
+/* Кортҳои лоиҳа */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.project {
+  padding: 24px; border-radius: 20px; background: var(--card);
+  border: 1px solid var(--line); backdrop-filter: blur(12px);
+  transition: transform .25s, border-color .25s;
+}
+.project:hover { transform: translateY(-6px); border-color: var(--accent); }
+.project h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.project p { margin: 0; color: var(--muted); }
+
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+footer { padding: 40px 0 60px; color: var(--muted); font-size: .9rem; }
+
+/* Барои касоне, ки ҳаракатро хомӯш кардаанд */
+@media (prefers-reduced-motion: reduce) {
+  *, h1 span { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+}
